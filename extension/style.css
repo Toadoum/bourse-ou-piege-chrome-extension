@@ -35,7 +35,7 @@ mark.flag{--c:var(--hl-flag)}mark.trap{--c:var(--hl-trap)}mark.fact{--c:var(--hl
 .note.flag{--c:var(--red)}.note.trap{--c:#f0c419}
 .note p{color:var(--soft)}.note b{display:block;font-weight:700;font-size:17px}.note.flag b{color:var(--note-red)}
 .note div+div{margin-top:10px}.note i{font-style:normal;font-weight:600;font-size:14px;background:var(--blue);color:#fff;border-radius:99px;padding:2px 9px;margin-left:8px;white-space:nowrap}
-.loose{margin-bottom:20px}
+.loose{margin-bottom:20px}.lu{color:var(--soft);margin:-6px 0 16px;overflow-wrap:anywhere}.lien{background:var(--mist);border-radius:28px;padding:26px}.lien h3{margin-bottom:10px}.lien .btn{margin-top:18px}.lien .fine{font-size:14.5px;line-height:1.45;margin-top:14px;color:var(--soft)}
 .more{font:600 15px Sans,system-ui,sans-serif;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px;padding:0 6px}
 .msg.read{overflow:hidden}.msg.read::after{content:"";position:absolute;inset:0 0 auto;height:90px;background:linear-gradient(#2456f500,#2456f540);border-bottom:3px solid var(--blue);animation:lit 1.5s ease-in-out infinite alternate}
 @keyframes trait{from{background-size:0 100%}}

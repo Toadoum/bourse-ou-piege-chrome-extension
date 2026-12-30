@@ -75,10 +75,15 @@
     const m = message(r), title = el('h2', '', r.title); title.tabIndex = -1; title.style.outline = 'none';
     const wa = el('a', 'btn ' + (r.level === 'stop' ? 'white' : 'blue'), r.level === 'stop' ? 'Prévenir sur WhatsApp' : 'Partager sur WhatsApp'); wa.target = '_blank'; wa.rel = 'noopener';
     const link = t => wa.href = 'https://wa.me/?text=' + encodeURIComponent(t); link(r.share);
-    const verdict = el('div', 'verdict ' + r.level, el('div', 'in', title, el('p', 'say', r.advice + (count ? ` ${count[0].toUpperCase() + count.slice(1)} dans le message.` : '')),
+    const verdict = el('div', 'verdict ' + r.level, el('div', 'in', title, el('p', 'say', r.advice + (count ? ` ${count[0].toUpperCase() + count.slice(1)} dans ${r.page && r.page.only ? 'la page' : 'le message'}.` : '')),
       el('div', 'acts', r.level === 'stop' ? wa : null, opt.reset ? btn(r.level === 'stop' ? 'line' : '', 'Vérifier une autre offre', opt.reset) : null)));
 
     const due = r.facts[0], days = due.value && /dans (\d+) jours/.exec(due.note || ''), side = el('div', 'side');
+    if (opt.openLink && !r.page) {
+      const fine = el('p', 'fine', 'La page est ouverte par notre service, pas par votre appareil.'); fine.setAttribute('role', 'status');
+      const b = btn('blue', 'Lire la page du lien', async () => { b.disabled = true; b.textContent = 'Ouverture du lien…'; try { await opt.openLink(); } catch (e) { fine.textContent = e.message; b.disabled = false; b.textContent = 'Réessayer'; } });
+      side.append(el('section', 'lien', el('h3', '', 'Ce message contient un lien'), el('p', '', `L'outil peut ouvrir ${opt.link.host} et lire l'offre complète.`), b, fine));
+    }
     const ia = aiBox(box, r, opt, m.box); if (ia) side.append(ia);
     side.append(el('section', '', days ? el('div', 'due', el('strong', '', days[1] + ' jours'), el('span', '', `pour postuler, jusqu'au ${due.value}`)) : el('h3', '', "L'essentiel"),
       (() => { const d = el('dl'); if (days) d.style.marginTop = '20px'; for (const f of days ? r.facts.slice(1) : r.facts) d.append(el('div', '', el('dt', '', f.label), el('dd', f.value ? '' : 'no', f.value || f.note, f.value && f.note ? el('small', '', f.note) : null))); 
@@ -94,7 +99,7 @@
     }
     const w = el('button', '', 'Signalez-le'); w.type = 'button'; w.onclick = () => report(r);
     side.append(el('p', 'wrong', "L'outil s'est trompé ? ", w));
-    box.replaceChildren(verdict, el('div', 'in result', el('section', '', el('h3', '', 'Le message, phrase par phrase'), m.loose, m.box), side));
+    box.replaceChildren(verdict, el('div', 'in result', el('section', '', el('h3', '', r.page && r.page.only ? 'La page, phrase par phrase' : 'Le message, phrase par phrase'), r.page ? el('p', 'lu', `Page lue : ${r.page.host}`) : null, m.loose, m.box), side));
     if (opt.focus) title.focus({ preventScroll: true });
   }
   // Passage animé d'un écran à l'autre, quand le navigateur le permet
