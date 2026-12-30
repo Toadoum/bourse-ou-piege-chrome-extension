@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Bourse ou piège</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{width:440px;font-size:16px}.in{padding-inline:20px}
+header{background:var(--blue);color:#fff;padding-block:14px}header h1{font-size:22px;display:flex;align-items:center;gap:10px}header h1 small{font:600 13px/1 Sans,sans-serif;letter-spacing:0;background:var(--marker);color:var(--ink0);border-radius:99px;padding:5px 9px}header p{font-size:15px;margin-top:4px;color:#dbe5ff}
+.verdict{padding-block:26px}.verdict h2{font-size:42px}.verdict .say{font-size:17px;margin-top:12px}.verdict .acts{margin-top:18px}
+.result{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:26px}.msg{font-size:16px;padding:18px;border-radius:6px 22px 22px 22px}.due strong{font-size:58px}
+details{padding-block:4px 18px}summary{cursor:pointer;font-weight:600;min-height:32px}details textarea{width:100%;font:16px/1.5 Sans,sans-serif;color:var(--ink);background:none;border:2px solid var(--line);border-radius:16px;padding:12px;margin-block:10px;display:block}
+footer{background:var(--ink0);color:#c9d6f2;padding-block:16px;font-size:14px}
+</style></head><body>
+<header><div class="in"><h1>Bourse ou piège ? <small>Version bêta</small></h1><p id="from">Lecture de la page…</p></div></header>
+<main id="res"></main>
+<details id="paste" class="in"><summary>Coller un autre texte</summary><textarea id="offre" rows="6" placeholder="Collez l'offre ici"></textarea><button class="btn blue" id="go" type="button">Vérifier</button></details>
+<p class="in" style="padding-bottom:18px"><a href="https://toadoum.github.io/bourse-ou-piege/" target="_blank" rel="noopener">Vérifier une image ou une affiche sur le site</a></p>
+<footer><div class="in">Version bêta. L'outil peut se tromper : vérifiez sur le site officiel.<br>L'analyse par l'IA envoie le texte à un service hébergé par Cloudflare, seulement si vous la demandez.<br><a href="https://toadoum.github.io/bourse-ou-piege/confidentialite.html" target="_blank" rel="noopener">Confidentialité</a><br>© 2026 <a href="https://www.youtube.com/@sakayotech" target="_blank" rel="noopener">Sakayo Tech</a></div></footer>
+<script src="config.js"></script><script src="engine.js"></script><script src="ai.js"></script><script src="ui.js"></script><script src="popup.js"></script>
+</body></html>
