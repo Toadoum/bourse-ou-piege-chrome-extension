@@ -13,12 +13,24 @@ Checks a scholarship, PhD, internship or job offer: scam signs, deadline, fundin
 | `store/` | Store texts (`FICHE.md`), screenshots and promo tile |
 | `package.sh` | Makes the zip again |
 
-## Try it
+## Installer l'extension (sur ordinateur)
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `extension/` folder.
+Elle arrive bientôt dans le Chrome Web Store. En attendant, ajoutez-la à la main :
 
-Chrome 127 or later is needed.
+1. [Téléchargez le fichier zip](https://github.com/Toadoum/bourse-ou-piege-chrome-extension/raw/main/dist/bourse-ou-piege-extension.zip), puis décompressez-le (« Extraire tout » sur Windows). Vous obtenez un dossier.
+2. Dans Chrome, allez sur `chrome://extensions` et activez le **Mode développeur**, en haut à droite.
+3. Cliquez sur **Charger l'extension non empaquetée** et choisissez le dossier.
+4. Gardez ce dossier. Si vous le supprimez, l'extension disparaît.
+
+Ensuite, sélectionnez le texte d'une offre, faites un clic droit, puis « Vérifier cette offre ».
+
+## Install (English)
+
+1. [Download the zip](https://github.com/Toadoum/bourse-ou-piege-chrome-extension/raw/main/dist/bourse-ou-piege-extension.zip) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder. Keep the folder: Chrome reads the extension from it.
+
+Chrome 127 or later is needed. It does not work on phones: use the [web version](https://toadoum.github.io/bourse-ou-piege/).
 
 ## Publish it
 
