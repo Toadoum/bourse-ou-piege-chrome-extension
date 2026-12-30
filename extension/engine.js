@@ -197,7 +197,7 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     }
     for (const [org, pat, doms] of ORGS) {
       const u = urls.find(u => u.i != null && new RegExp(pat).test(n.slice(u.i, u.e)) && !doms.some(d => u.host === d || u.host.endsWith('.' + d)));
-      if (u && !flags.some(f => f.label.includes(u.host))) { flag('mid', `« ${u.host} » n'est pas le site officiel de ${org}`, `Le site officiel est ${doms[0]}. Cherchez l'offre là-bas.`, u); }
+      if (u && !flags.some(f => f.label.includes(u.host))) { flag('mid', `« ${u.host} » n'est pas le site officiel ${('de ' + org).replace(/^de le /, 'du ')}`, `Le site officiel est ${doms[0]}. Cherchez l'offre là-bas.`, u); }
     }
     // Un site qui relaie des offres n'est pas l'organisateur. Ce n'est pas une alerte.
     const relay = urls.find(u => !u.mail && /scholarship|bourses?[-.]|opportunit|opportunites|concours/.test(u.host) && !/\.(edu|gov|gouv|ac)(\.[a-z]{2})?$/.test(u.host) && !flags.some(f => f.label.includes(u.host)));
