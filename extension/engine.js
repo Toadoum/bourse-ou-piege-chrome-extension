@@ -201,7 +201,7 @@ return /\bby (?:the )?$/.test(n.slice(Math.max(0, x.i - 8), x.i)) || re(DL).test
     }
     // Un site qui relaie des offres n'est pas l'organisateur. Ce n'est pas une alerte.
     const relay = urls.find(u => !u.mail && /scholarship|bourses?[-.]|opportunit|opportunites|concours/.test(u.host) && !/\.(edu|gov|gouv|ac)(\.[a-z]{2})?$/.test(u.host) && !flags.some(f => f.label.includes(u.host)));
-    if (relay) { const t = [`« ${relay.host} » relaie l'offre`, "Ce site n'est sans doute pas l'organisateur. Trouvez le site officiel, et inscrivez-vous là-bas."]; relay.i != null ? trap(...t, relay) : traps.push({ label: t[0], advice: t[1], quote: '' }); }
+    if (relay && !flags.some(f => f.level === 'high')) { const t = [`« ${relay.host} » relaie l'offre`, "Ce site n'est sans doute pas l'organisateur. Trouvez le site officiel, et inscrivez-vous là-bas."]; relay.i != null ? trap(...t, relay) : traps.push({ label: t[0], advice: t[1], quote: '' }); }
     // Une page d'accueil mélange souvent plusieurs offres : date et montant peuvent venir d'offres différentes
     if (opt.url) { try { const u = new URL(opt.url); if (u.pathname === '/' && !u.search && text.length > 1500) traps.push({ label: "C'est la page d'accueil du site", advice: "Elle peut mélanger plusieurs offres. Ouvrez l'offre qui vous intéresse, puis vérifiez son lien.", quote: '' }); } catch (e) { } }
     const wa = all("(?:postule[rz]?|candidature|inscri\\w+|contact\\w*|ecri\\w+|apply|envoy\\w+|send)[^\\n]{0,80}whatsapp|wa\\.me").filter(h => !negated(h));
