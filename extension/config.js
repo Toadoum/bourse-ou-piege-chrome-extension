@@ -5,5 +5,5 @@ self.CONFIG = {
   AI_URL: 'https://bourse-ou-piege.tsakayo.workers.dev/',
   // Contact pour les signalements : page Facebook de Sakayo Tech, dans Messenger
   CONTACT: 'https://m.me/sakayo.toadoum16',
-  VERSION: '0.6.8'
+  VERSION: '0.6.9'
 };

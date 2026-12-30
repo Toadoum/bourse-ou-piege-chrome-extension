@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Bourse ou piège",
-  "version": "0.6.8",
-  "version_name": "0.6.8 bêta",
+  "version": "0.6.9",
+  "version_name": "0.6.9 bêta",
   "description": "Vérifie une offre de bourse, thèse, stage ou emploi : date limite, conditions cachées et signes d'arnaque.",
   "homepage_url": "https://toadoum.github.io/bourse-ou-piege/",
   "minimum_chrome_version": "127",
